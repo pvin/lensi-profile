@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lensi — Team Ruby on Rails Engineers</title>
+  <meta name="description" content="13+ Years of Experience delivering scalable, secure, and high-performance web applications for startups and enterprises. AI-Assisted Software Development." />
+
+  <!-- Google Fonts: Instrument Serif & Schibsted Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#07110f',
+            'ink-2': '#0d1a17',
+            'ink-3': '#122420',
+            fog: '#d7ebe4',
+            'fog-dim': '#8fafa4',
+            signal: '#d6ff3d',
+            'signal-hover': '#e6ff6a',
+          },
+          fontFamily: {
+            display: ['"Instrument Serif"', 'Georgia', 'serif'],
+            body: ['"Schibsted Grotesk"', '"Avenir Next"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ink: #07110f;
+      --ink-2: #0d1a17;
+      --fog: #d7ebe4;
+      --fog-dim: #8fafa4;
+      --signal: #d6ff3d;
+      --signal-soft: rgba(214, 255, 61, 0.14);
+      --line: rgba(215, 235, 228, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--ink);
+      color: var(--fog);
+      font-family: "Schibsted Grotesk", "Avenir Next", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* Atmospheric Background */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 70% at 0% 0%, #12352c 0%, transparent 55%),
+        radial-gradient(90% 60% at 100% 35%, #162a18 0%, transparent 50%),
+        radial-gradient(100% 80% at 50% 100%, #0e241e 0%, transparent 55%),
+        linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 50%, #050c0a 100%);
+    }
+
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .glow-a {
+      width: min(55vw, 560px);
+      height: min(55vw, 560px);
+      top: -12%;
+      left: -8%;
+      background: #1f6b4f;
+    }
+
+    .glow-b {
+      width: min(45vw, 460px);
+      height: min(45vw, 460px);
+      right: -8%;
+      top: 28%;
+      background: #4e6119;
+      animation-delay: -7s;
+    }
+
+    .rail-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(215, 235, 228, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(215, 235, 228, 0.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, black 15%, transparent 80%);
+      opacity: 0.45;
+      animation: grid-shift 32s linear infinite;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(3%, 5%) scale(1.06); }
+    }
+
+    @keyframes grid-shift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 72px 72px, 72px 72px; }
+    }
+
+    /* Chamfered Signal Button */
+    .btn-signal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--signal);
+      color: #07110f;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-signal:hover {
+      background: #e6ff6a;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(214, 255, 61, 0.45);
+    }
+
+    /* Diamond Bullet */
+    .diamond-marker {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--signal);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glass Surface */
+    .glass-card {
+      background: rgba(13, 26, 23, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(215, 235, 228, 0.11);
+      transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(214, 255, 61, 0.38);
+      background: rgba(18, 36, 32, 0.72);
+    }
+
+    /* Terminal Code Tab Active State */
+    .code-tab.active {
+      color: var(--signal);
+      border-bottom-color: var(--signal);
+      background: rgba(214, 255, 61, 0.06);
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07110f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1c3630;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2b5248;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glow, .rail-grid { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body class="text-fog antialiased selection:bg-signal selection:text-ink">
+  <!-- Atmospheric Background -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="rail-grid"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-2.5 h-2.5 bg-signal rotate-45 inline-block transition-transform duration-300 group-hover:rotate-90"></span>
+        <span class="font-display text-3xl sm:text-4xl tracking-tight text-[#f4fff8] leading-none">Lensi</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-fog-dim">
+        <a href="#services" class="hover:text-fog transition-colors">Services</a>
+        <a href="#expertise" class="hover:text-fog transition-colors">Expertise</a>
+        <a href="#process" class="hover:text-fog transition-colors">Process</a>
+        <a href="#why-us" class="hover:text-fog transition-colors">Why Lensi</a>
+        <a href="#contact" class="hover:text-fog transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex btn-signal text-xs px-5 py-3">
+          Start a Conversation
+        </a>
+        <button id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false"
+                class="md:hidden p-2.5 rounded-lg border border-fog/15 text-fog hover:border-signal/50 hover:text-signal transition-colors">
+          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="md:hidden hidden border-b border-fog/10 bg-ink/95 backdrop-blur-xl px-6 py-6">
+      <nav class="flex flex-col gap-4 text-base font-medium text-fog">
+        <a href="#services" class="mobile-link py-1 hover:text-signal transition-colors">Services</a>
+        <a href="#expertise" class="mobile-link py-1 hover:text-signal transition-colors">Expertise</a>
+        <a href="#process" class="mobile-link py-1 hover:text-signal transition-colors">Process</a>
+        <a href="#why-us" class="mobile-link py-1 hover:text-signal transition-colors">Why Lensi</a>
+        <a href="#contact" class="mobile-link py-1 hover:text-signal transition-colors">Contact</a>
+        <a href="#contact" class="mobile-link btn-signal text-xs px-5 py-3.5 mt-2 w-full text-center">
+          Start a Conversation
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 sm:pt-40 sm:pb-24 lg:pt-44 lg:pb-28 px-5 sm:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-signal/25 bg-signal/5 mb-6 reveal is-visible">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal animate-pulse"></span>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-signal">
+              AI-Assisted Software Development
+            </span>
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[0.95] tracking-[-0.025em] text-[#f4fff8] reveal is-visible">
+            Lensi — <span class="italic text-signal/95">Team</span> Ruby on Rails Engineers
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg lg:text-xl text-fog-dim leading-relaxed max-w-2xl reveal is-visible">
+            13+ Years of Experience delivering scalable, secure, and high-performance web applications for startups and enterprises. We build, modernize, and scale production-grade platforms with AI-assisted velocity.
+          </p>
+
+          <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 reveal is-visible">
+            <a href="#contact" class="btn-signal text-xs sm:text-sm px-7 py-4">
+              Start a Conversation
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-sm border border-fog/20 text-fog text-xs sm:text-sm font-semibold uppercase tracking-[0.06em] hover:border-signal/60 hover:text-signal transition-colors">
+              Explore Capabilities
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Engineering Card -->
+        <div class="lg:col-span-5 reveal is-visible">
+          <div class="rounded-xl overflow-hidden border border-fog/15 bg-[#091512]/90 backdrop-blur-xl shadow-2xl shadow-black/50">
+            <!-- Window Header -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-fog/10 bg-[#0b1915]">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-fog/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-fog/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-signal/70"></span>
+              </div>
+              <span class="font-mono text-[11px] text-fog-dim tracking-wide">lensi_platform / core</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-signal px-2 py-0.5 rounded bg-signal/10 border border-signal/20">Live</span>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b border-fog/10 text-xs font-mono">
+              <button type="button" data-tab="rails" class="code-tab active flex-1 py-2.5 px-3 text-center text-fog-dim border-b-2 border-transparent transition-colors">
+                rails_api.rb
+              </button>
+              <button type="button" data-tab="ai" class="code-tab flex-1 py-2.5 px-3 text-center text-fog-dim border-b-2 border-transparent transition-colors">
+                ai_agent.rb
+              </button>
+              <button type="button" data-tab="aws" class="code-tab flex-1 py-2.5 px-3 text-center text-fog-dim border-b-2 border-transparent transition-colors">
+                deploy.yml
+              </button>
+            </div>
+
+            <!-- Code Panels -->
+            <div class="p-5 font-mono text-[12px] sm:text-[13px] leading-relaxed overflow-x-auto min-h-[235px]">
+              <pre id="code-rails" class="code-panel text-fog/90"><code><span class="text-fog-dim"># High-throughput Rails 8 API service</span>
+<span class="text-signal">class</span> <span class="text-[#f4fff8]">Workspaces::SyncJob</span> &lt; ApplicationJob
+  queue_as <span class="text-[#9be7c4]">:critical</span>
+  limits_concurrency to: <span class="text-signal">8</span>, key: -&gt;(id) { id }
+
+  <span class="text-signal">def</span> <span class="text-[#f4fff8]">perform</span>(workspace_id)
+    workspace = Workspace.includes(<span class="text-[#9be7c4]">:billing</span>).find(workspace_id)
+    Telemetry.measure(<span class="text-[#9be7c4]">"sync.duration"</span>) <span class="text-signal">do</span>
+      Pipeline::Orchestrator.call(workspace)
+    <span class="text-signal">end</span>
+  <span class="text-signal">end</span>
+<span class="text-signal">end</span></code></pre>
+
+              <pre id="code-ai" class="code-panel hidden text-fog/90"><code><span class="text-fog-dim"># Production LLM pipeline with guardrails</span>
+<span class="text-signal">module</span> <span class="text-[#f4fff8]">AI::ContractAnalyzer</span>
+  <span class="text-signal">def self</span>.call(document)
+    context = VectorStore.search(document.embedding, k: <span class="text-signal">5</span>)
+    response = LLM::Client.structured(
+      model: <span class="text-[#9be7c4]">"enterprise-reasoning"</span>,
+      schema: RiskReportSchema,
+      context: context
+    )
+    AuditLog.record!(document, response.tokens_used)
+    response.payload
+  <span class="text-signal">end</span>
+<span class="text-signal">end</span></code></pre>
+
+              <pre id="code-aws" class="code-panel hidden text-fog/90"><code><span class="text-fog-dim"># Zero-downtime AWS ECS deployment</span>
+<span class="text-signal">service:</span> <span class="text-[#f4fff8]">lensi-saas-core</span>
+<span class="text-signal">strategy:</span> <span class="text-[#9be7c4]">blue_green_canary</span>
+<span class="text-signal">runtime:</span>
+  ruby: <span class="text-[#9be7c4]">"3.4"</span>
+  rails: <span class="text-[#9be7c4]">"8.0"</span>
+  database: <span class="text-[#9be7c4]">"RDS PostgreSQL 16"</span>
+<span class="text-signal">sla:</span>
+  uptime: <span class="text-signal">99.98%</span>
+  p95_latency: <span class="text-signal">&lt; 42ms</span></code></pre>
+            </div>
+
+            <!-- Footer Bar -->
+            <div class="px-5 py-3 border-t border-fog/10 bg-[#0b1915]/80 flex items-center justify-between text-[11px] font-mono text-fog-dim">
+              <span>Status: <strong class="text-signal">Production Ready</strong></span>
+              <span>Rails · AWS · LLM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Metrics Strip -->
+    <section class="border-y border-fog/10 bg-ink-2/40 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="reveal">
+          <p class="font-display text-4xl sm:text-5xl text-[#f4fff8] leading-none">13+</p>
+          <p class="mt-2 text-xs uppercase tracking-[0.14em] font-semibold text-signal">Years Rails Expertise</p>
+          <p class="mt-1 text-sm text-fog-dim">Building, modernizing, and scaling web applications.</p>
+        </div>
+        <div class="reveal">
+          <p class="font-display text-4xl sm:text-5xl text-[#f4fff8] leading-none">100%</p>
+          <p class="mt-2 text-xs uppercase tracking-[0.14em] font-semibold text-signal">Production-Grade</p>
+          <p class="mt-1 text-sm text-fog-dim">SaaS platforms, secure APIs, and enterprise architectures.</p>
+        </div>
+        <div class="reveal">
+          <p class="font-display text-4xl sm:text-5xl text-[#f4fff8] leading-none">AI-First</p>
+          <p class="mt-2 text-xs uppercase tracking-[0.14em] font-semibold text-signal">Faster Delivery</p>
+          <p class="mt-1 text-sm text-fog-dim">AI-assisted workflows with senior human code review.</p>
+        </div>
+        <div class="reveal">
+          <p class="font-display text-4xl sm:text-5xl text-[#f4fff8] leading-none">Global</p>
+          <p class="mt-2 text-xs uppercase tracking-[0.14em] font-semibold text-signal">Remote &amp; Dedicated</p>
+          <p class="mt-1 text-sm text-fog-dim">Contract, embedded engineers, and long-term teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services / What We Deliver -->
+    <section id="services" class="py-20 sm:py-28 px-5 sm:px-8 scroll-mt-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-signal mb-3">What We Deliver</p>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-[#f4fff8] leading-[1.02] tracking-tight">
+              Engineering outcomes built for <span class="italic text-signal/90">scale &amp; longevity.</span>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-fog-dim max-w-md">
+            From zero-to-one SaaS products to complex legacy Rails upgrades, we deliver clean, maintainable software without agency bloat.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 1 -->
+          <article class="glass-card rounded-xl p-7 reveal group">
+            <div class="w-11 h-11 rounded-lg bg-signal/10 border border-signal/25 flex items-center justify-center text-signal mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#f4fff8] mb-2">End-to-End SaaS Development</h3>
+            <p class="text-sm text-fog-dim leading-relaxed">Full-lifecycle architecture, multi-tenancy, billing, auth, and cloud deployment engineered to launch fast and scale cleanly.</p>
+          </article>
+
+          <!-- 2 -->
+          <article class="glass-card rounded-xl p-7 reveal group">
+            <div class="w-11 h-11 rounded-lg bg-signal/10 border border-signal/25 flex items-center justify-center text-signal mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#f4fff8] mb-2">Legacy Rails Upgrades</h3>
+            <p class="text-sm text-fog-dim leading-relaxed">Zero-downtime modernization from older Rails &amp; Ruby versions to the latest releases with comprehensive test coverage.</p>
+          </article>
+
+          <!-- 3 -->
+          <article class="glass-card rounded-xl p-7 reveal group">
+            <div class="w-11 h-11 rounded-lg bg-signal/10 border border-signal/25 flex items-center justify-center text-signal mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#f4fff8] mb-2">AI-Powered Features &amp; Automation</h3>
+            <p class="text-sm text-fog-dim leading-relaxed">Pragmatic LLM integrations, RAG pipelines, semantic search, and intelligent workflow automation built into your Rails stack.</p>
+          </article>
+
+          <!-- 4 -->
+          <article class="glass-card rounded-xl p-7 reveal group">
+            <div class="w-11 h-11 rounded-lg bg-signal/10 border border-signal/25 flex items-center justify-center text-signal mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#f4fff8] mb-2">API &amp; Third-Party Integrations</h3>
+            <p class="text-sm text-fog-dim leading-relaxed">Resilient REST &amp; webhook architectures connecting Stripe, CRMs, ERPs, payment gateways, and enterprise data sources.</p>
+          </article>
+
+          <!-- 5 -->
+          <article class="glass-card rounded-xl p-7 reveal group">
+            <div class="w-11 h-11 rounded-lg bg-signal/10 border border-signal/25 flex items-center justify-center text-signal mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#f4fff8] mb-2">Performance &amp; Security Improvements</h3>
+            <p class="text-sm text-fog-dim leading-relaxed">Database tuning, N+1 elimination, caching strategies, background job optimization, and rigorous security audits.</p>
+          </article>
+
+          <!-- 6 -->
+          <article class="glass-card rounded-xl p-7 reveal group">
+            <div class="w-11 h-11 rounded-lg bg-signal/10 border border-signal/25 flex items-center justify-center text-signal mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#f4fff8] mb-2">Ongoing Product Development</h3>
+            <p class="text-sm text-fog-dim leading-relaxed">Consistent feature shipping, proactive maintenance, and architectural stewardship as your business evolves.</p>
+          </article>
+
+          <!-- 7 - Wide Feature Card -->
+          <article class="glass-card rounded-xl p-7 md:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-6 reveal group border-signal/20">
+            <div class="flex items-start gap-5">
+              <div class="w-12 h-12 rounded-lg bg-signal/15 border border-signal/30 flex items-center justify-center text-signal flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-semibold text-[#f4fff8] mb-1.5">Dedicated Development Team</h3>
+                <p class="text-sm sm:text-base text-fog-dim max-w-2xl">
+                  Embed senior Ruby on Rails engineers directly into your Slack, Linear, and GitHub workflows for predictable, high-velocity execution without recruiting overhead.
+                </p>
+              </div>
+            </div>
+            <a href="#contact" class="btn-signal text-xs px-6 py-3.5 whitespace-nowrap self-start sm:self-center">
+              Build Your Team
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Expertise Matrix -->
+    <section id="expertise" class="py-20 sm:py-28 px-5 sm:px-8 border-t border-fog/10 bg-ink-2/30 scroll-mt-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-signal mb-3">Technical Expertise</p>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-[#f4fff8] leading-[1.02] tracking-tight">
+            Deep mastery across the <span class="italic text-signal/90">modern stack.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-fog/10 border border-fog/10 rounded-xl overflow-hidden reveal">
+          <div class="bg-ink p-7 hover:bg-ink-3/80 transition-colors">
+            <span class="diamond-marker mb-4"></span>
+            <h3 class="text-lg font-semibold text-[#f4fff8]">Ruby on Rails</h3>
+            <p class="mt-2 text-xs text-fog-dim leading-relaxed">Rails 5–8, Hotwire/Turbo, Sidekiq, RSpec, PostgreSQL &amp; modular monoliths.</p>
+          </div>
+          <div class="bg-ink p-7 hover:bg-ink-3/80 transition-colors">
+            <span class="diamond-marker mb-4"></span>
+            <h3 class="text-lg font-semibold text-[#f4fff8]">Full-Stack Development</h3>
+            <p class="mt-2 text-xs text-fog-dim leading-relaxed">React, TypeScript, Stimulus, Tailwind CSS, and accessible, fast interfaces.</p>
+          </div>
+          <div class="bg-ink p-7 hover:bg-ink-3/80 transition-colors">
+            <span class="diamond-marker mb-4"></span>
+            <h3 class="text-lg font-semibold text-[#f4fff8]">AI &amp; LLM Integration</h3>
+            <p class="mt-2 text-xs text-fog-dim leading-relaxed">OpenAI/Anthropic APIs, embeddings, pgvector, structured outputs &amp; AI agents.</p>
+          </div>
+          <div class="bg-ink p-7 hover:bg-ink-3/80 transition-colors">
+            <span class="diamond-marker mb-4"></span>
+            <h3 class="text-lg font-semibold text-[#f4fff8]">REST API Development</h3>
+            <p class="mt-2 text-xs text-fog-dim leading-relaxed">Versioned APIs, OpenAPI specs, OAuth2/JWT, rate limiting &amp; webhooks.</p>
+          </div>
+          <div class="bg-ink p-7 hover:bg-ink-3/80 transition-colors">
+            <span class="diamond-marker mb-4"></span>
+            <h3 class="text-lg font-semibold text-[#f4fff8]">Legacy Application Modernization</h3>
+            <p class="mt-2 text-xs text-fog-dim leading-relaxed">Incremental refactors, deprecations removal, and technical debt reduction.</p>
+          </div>
+          <div class="bg-ink p-7 hover:bg-ink-3/80 transition-colors">
+            <span class="diamond-marker mb-4"></span>
+            <h3 class="text-lg font-semibold text-[#f4fff8]">Cloud Deployment (AWS)</h3>
+            <p class="mt-2 text-xs text-fog-dim leading-relaxed">ECS, RDS, S3, CloudFront, Docker, Kamal, CI/CD &amp; infrastructure as code.</p>
+          </div>
+          <div class="bg-ink p-7 hover:bg-ink-3/80 transition-colors">
+            <span class="diamond-marker mb-4"></span>
+            <h3 class="text-lg font-semibold text-[#f4fff8]">Performance Optimization</h3>
+            <p class="mt-2 text-xs text-fog-dim leading-relaxed">APM profiling, Redis caching, SQL indexing, and sub-50ms endpoint tuning.</p>
+          </div>
+          <div class="bg-ink p-7 hover:bg-ink-3/80 transition-colors">
+            <span class="diamond-marker mb-4"></span>
+            <h3 class="text-lg font-semibold text-[#f4fff8]">Technical Architecture</h3>
+            <p class="mt-2 text-xs text-fog-dim leading-relaxed">System design, scalability roadmaps, code audits, and engineering leadership.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How We Work / Process -->
+    <section id="process" class="py-20 sm:py-28 px-5 sm:px-8 border-t border-fog/10 scroll-mt-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-signal mb-3">How We Work</p>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-[#f4fff8] leading-[1.02] tracking-tight">
+            Senior discipline, <span class="italic text-signal/90">AI-accelerated</span> execution.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="border-t-2 border-signal/60 pt-6 reveal">
+            <span class="font-mono text-xs text-signal tracking-widest">01</span>
+            <h3 class="mt-3 text-xl font-semibold text-[#f4fff8]">Discovery &amp; Architecture</h3>
+            <p class="mt-2.5 text-sm text-fog-dim leading-relaxed">We align on business goals, audit your existing codebase, and define a clear, pragmatic technical roadmap.</p>
+          </div>
+          <div class="border-t-2 border-fog/20 pt-6 hover:border-signal/60 transition-colors reveal">
+            <span class="font-mono text-xs text-signal tracking-widest">02</span>
+            <h3 class="mt-3 text-xl font-semibold text-[#f4fff8]">Rapid AI-Assisted Sprints</h3>
+            <p class="mt-2.5 text-sm text-fog-dim leading-relaxed">We leverage modern AI tooling under senior engineering supervision to ship production PRs at exceptional speed.</p>
+          </div>
+          <div class="border-t-2 border-fog/20 pt-6 hover:border-signal/60 transition-colors reveal">
+            <span class="font-mono text-xs text-signal tracking-widest">03</span>
+            <h3 class="mt-3 text-xl font-semibold text-[#f4fff8]">Production Hardening &amp; QA</h3>
+            <p class="mt-2.5 text-sm text-fog-dim leading-relaxed">Automated test suites, security reviews, performance benchmarking, and smooth CI/CD rollouts.</p>
+          </div>
+          <div class="border-t-2 border-fog/20 pt-6 hover:border-signal/60 transition-colors reveal">
+            <span class="font-mono text-xs text-signal tracking-widest">04</span>
+            <h3 class="mt-3 text-xl font-semibold text-[#f4fff8]">Long-Term Scaling &amp; Support</h3>
+            <p class="mt-2.5 text-sm text-fog-dim leading-relaxed">Continuous monitoring, iterative feature delivery, and dependable partnership as your user base grows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Work With Us -->
+    <section id="why-us" class="py-20 sm:py-28 px-5 sm:px-8 border-t border-fog/10 bg-ink-2/30 scroll-mt-20">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 reveal">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-signal mb-3">Why Work With Us</p>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-[#f4fff8] leading-[1.02] tracking-tight">
+            Built for teams that value <span class="italic text-signal/90">craft over hype.</span>
+          </h2>
+          <p class="mt-5 text-sm sm:text-base text-fog-dim leading-relaxed">
+            Every engagement is led directly by senior engineers with over a decade of production Ruby on Rails experience—ensuring architectural clarity from day one.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 divide-y divide-fog/10 border-y border-fog/10 reveal">
+          <div class="py-6 flex items-start gap-5">
+            <span class="diamond-marker mt-2.5"></span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-semibold text-[#f4fff8]">13+ Years of Rails Expertise</h3>
+              <p class="mt-1 text-sm text-fog-dim">Battle-tested judgment across complex domains, high-traffic systems, and every modern Rails era.</p>
+            </div>
+          </div>
+          <div class="py-6 flex items-start gap-5">
+            <span class="diamond-marker mt-2.5"></span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-semibold text-[#f4fff8]">AI-Assisted Faster Delivery</h3>
+              <p class="mt-1 text-sm text-fog-dim">Accelerate development, testing, and refactoring without sacrificing reliability or security.</p>
+            </div>
+          </div>
+          <div class="py-6 flex items-start gap-5">
+            <span class="diamond-marker mt-2.5"></span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-semibold text-[#f4fff8]">Clean, Maintainable Code</h3>
+              <p class="mt-1 text-sm text-fog-dim">Idiomatic Ruby, readable architecture, and clear documentation your future team will thank us for.</p>
+            </div>
+          </div>
+          <div class="py-6 flex items-start gap-5">
+            <span class="diamond-marker mt-2.5"></span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-semibold text-[#f4fff8]">Startup to Enterprise Experience</h3>
+              <p class="mt-1 text-sm text-fog-dim">Agile enough for seed-stage MVPs, rigorous enough for enterprise compliance and scale.</p>
+            </div>
+          </div>
+          <div class="py-6 flex items-start gap-5">
+            <span class="diamond-marker mt-2.5"></span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-semibold text-[#f4fff8]">Reliable Long-Term Partnership</h3>
+              <p class="mt-1 text-sm text-fog-dim">Transparent communication, predictable velocity, and deep ownership of your product’s success.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Let's Build Together -->
+    <section id="contact" class="py-20 sm:py-28 px-5 sm:px-8 border-t border-fog/10 scroll-mt-20">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Copy -->
+        <div class="lg:col-span-5 reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-signal/30 bg-signal/10 mb-6">
+            <span class="w-2 h-2 rounded-full bg-signal animate-pulse"></span>
+            <span class="text-xs font-semibold text-signal">Available for Q1 2027 engagements</span>
+          </div>
+
+          <h2 class="font-display text-5xl sm:text-6xl text-[#f4fff8] leading-[0.98] tracking-tight">
+            Let's Build <span class="italic text-signal/95">Together</span>
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-fog-dim tracking-wide">
+            Remote · Contract · Dedicated Team · Long-Term Partnership
+          </p>
+
+          <div class="mt-8 space-y-4">
+            <div class="glass-card rounded-xl p-5 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.14em] text-fog-dim font-semibold">Direct Email</p>
+                <a href="mailto:lensi.dev@gmail.com" class="text-lg font-semibold text-[#f4fff8] hover:text-signal transition-colors">lensi.dev@gmail.com</a>
+              </div>
+              <button type="button" id="copy-email" class="px-3.5 py-2 text-xs font-semibold rounded-md border border-fog/20 text-fog hover:border-signal hover:text-signal transition-colors">
+                Copy
+              </button>
+            </div>
+            <p class="text-xs text-fog-dim">
+              Typical response time: within 1 business day. Direct communication with senior engineers—no sales layers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7 reveal">
+          <form id="contact-form" class="glass-card rounded-2xl p-6 sm:p-9 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-xs font-semibold uppercase tracking-[0.12em] text-fog-dim mb-2">Name</label>
+                <input id="name" name="name" type="text" required placeholder="Alex Rivera"
+                       class="w-full px-4 py-3 rounded-lg bg-ink/80 border border-fog/15 text-fog placeholder:text-fog-dim/50 focus:outline-none focus:border-signal transition-colors" />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold uppercase tracking-[0.12em] text-fog-dim mb-2">Work Email</label>
+                <input id="email" name="email" type="email" required placeholder="alex@company.com"
+                       class="w-full px-4 py-3 rounded-lg bg-ink/80 border border-fog/15 text-fog placeholder:text-fog-dim/50 focus:outline-none focus:border-signal transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="engagement" class="block text-xs font-semibold uppercase tracking-[0.12em] text-fog-dim mb-2">Engagement Type</label>
+              <select id="engagement" name="engagement"
+                      class="w-full px-4 py-3 rounded-lg bg-ink/80 border border-fog/15 text-fog focus:outline-none focus:border-signal transition-colors">
+                <option value="End-to-End SaaS Development">End-to-End SaaS Development</option>
+                <option value="Legacy Rails Upgrade">Legacy Rails Upgrade</option>
+                <option value="AI-Powered Features & Automation">AI-Powered Features &amp; Automation</option>
+                <option value="Dedicated Development Team">Dedicated Development Team</option>
+                <option value="Performance & Security Audit">Performance &amp; Security Audit</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold uppercase tracking-[0.12em] text-fog-dim mb-2">Project Details</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Tell us about your current stack, goals, and timeline..."
+                        class="w-full px-4 py-3 rounded-lg bg-ink/80 border border-fog/15 text-fog placeholder:text-fog-dim/50 focus:outline-none focus:border-signal transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="btn-signal w-full py-4 text-xs sm:text-sm">
+              Start a Conversation
+            </button>
+
+            <div id="form-feedback" class="hidden rounded-lg border border-signal/35 bg-signal/10 px-4 py-3 text-sm text-signal" role="status">
+              Thank you! Your inquiry has been received. We will respond to your email shortly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-fog/10 bg-[#050c0a]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-fog-dim">
+      <div class="flex items-center gap-2.5">
+        <span class="diamond-marker"></span>
+        <span class="font-display text-2xl text-[#f4fff8]">Lensi</span>
+        <span class="hidden sm:inline text-fog/20">|</span>
+        <span class="hidden sm:inline text-xs">Team Ruby on Rails Engineers</span>
+      </div>
+      <p class="text-xs">© 2027 Lensi. All rights reserved.</p>
+      <a href="mailto:lensi.dev@gmail.com" class="text-xs font-medium text-fog hover:text-signal transition-colors">lensi.dev@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Sticky Navbar Background on Scroll
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => {
+      if (window.scrollY > 24) {
+        navbar.classList.add('bg-ink/80', 'backdrop-blur-xl', 'border-fog/10');
+        navbar.classList.remove('border-transparent');
+      } else {
+        navbar.classList.remove('bg-ink/80', 'backdrop-blur-xl', 'border-fog/10');
+        navbar.classList.add('border-transparent');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    const toggleMenu = (forceClose = false) => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      const shouldOpen = forceClose ? false : !isOpen;
+      mobileMenu.classList.toggle('hidden', !shouldOpen);
+      iconOpen.classList.toggle('hidden', shouldOpen);
+      iconClose.classList.toggle('hidden', !shouldOpen);
+      menuToggle.setAttribute('aria-expanded', String(shouldOpen));
+    };
+
+    menuToggle.addEventListener('click', () => toggleMenu());
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => toggleMenu(true));
+    });
+
+    // Interactive Code Tabs in Hero Card
+    const tabs = document.querySelectorAll('.code-tab');
+    const panels = document.querySelectorAll('.code-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach((t) => t.classList.toggle('active', t === tab));
+        panels.forEach((p) => p.classList.toggle('hidden', p.id !== `code-${target}`));
+      });
+    });
+
+    // Scroll Reveal Animations with IntersectionObserver
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Copy Email Button (iframe-safe)
+    const copyBtn = document.getElementById('copy-email');
+    copyBtn.addEventListener('click', () => {
+      const temp = document.createElement('textarea');
+      temp.value = 'lensi.dev@gmail.com';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+      } catch (e) {
+        copyBtn.textContent = 'Error';
+      }
+      document.body.removeChild(temp);
+    });
+
+    // Contact Form Submission Feedback
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('form-feedback');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      feedback.classList.remove('hidden');
+      form.reset();
+      setTimeout(() => {
+        feedback.classList.add('hidden');
+      }, 6000);
+    });
+  </script>
+</body>
+</html>
