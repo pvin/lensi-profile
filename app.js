@@ -1,14 +1,12 @@
 (() => {
   'use strict';
 
-  // Configure your inquiry endpoint:
-  // - Formspree: 'https://formspree.io/f/<your_form_id>'
-  // - Rails API: '/api/inquiries'
+  // Formspree endpoint configured for lensi.dev@gmail.com recipient
   const INQUIRY_ENDPOINT = 'https://formspree.io/f/mzegwpob';
 
   // Dynamic Copyright Year
   const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   // Navbar Scroll Effect (passive + rAF)
   const navbar = document.getElementById('navbar');
@@ -107,27 +105,22 @@
     if (form.elements.website.value.trim() !== '') {
       form.reset();
       statusEl.textContent = 'Thanks! Your inquiry has been received. We will reply shortly.';
-      statusEl.className = 'text-sm text-signal';
-      return;
-    }
-
-    if (INQUIRY_ENDPOINT.includes('lensi.dev@gmail.com')) {
-      statusEl.textContent = 'Form endpoint not configured yet. Set INQUIRY_ENDPOINT in app.js.';
-      statusEl.className = 'text-sm text-amber-300';
+      statusEl.className = 'form-status form-status-ok';
       return;
     }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
     statusEl.textContent = '';
-    statusEl.className = 'text-sm text-fog-dim';
+    statusEl.className = 'form-status';
 
     const payload = {
       name: form.elements.name.value.trim(),
       email: form.elements.email.value.trim(),
       service: form.elements.service.value,
       message: form.elements.message.value.trim(),
-      website: '',
+      _replyto: form.elements.email.value.trim(),
+      _subject: `New Lensi Inquiry: ${form.elements.service.value}`,
     };
 
     try {
@@ -146,10 +139,10 @@
 
       form.reset();
       statusEl.textContent = 'Thanks! Your inquiry has been received. We will reply shortly.';
-      statusEl.className = 'text-sm text-signal';
+      statusEl.className = 'form-status form-status-ok';
     } catch {
-      statusEl.textContent = 'Something went wrong. Please email us directly.';
-      statusEl.className = 'text-sm text-red-400';
+      statusEl.textContent = 'Something went wrong. Please email lensi.dev@gmail.com directly.';
+      statusEl.className = 'form-status form-status-err';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send Inquiry';
