@@ -23,14 +23,16 @@
   <meta property="og:title" content="Lensi — Ruby on Rails Engineering Team &amp; AI Software Development" />
   <meta property="og:description" content="13+ years of experience delivering scalable SaaS apps, legacy Rails upgrades, APIs, and AI-assisted engineering." />
   <meta property="og:url" content="https://lensi.in/" />
-  <meta property="og:image" content="https://lensi.in/logo-nav.png" />
-  <meta property="og:image:alt" content="Lensi — Ruby on Rails & AI Engineering Team" />
+  <meta property="og:image" content="https://lensi.in/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lensi — Ruby on Rails &amp; AI Engineering Team" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lensi — Ruby on Rails Engineering Team &amp; AI Software Development" />
   <meta name="twitter:description" content="Production-grade Ruby on Rails, legacy upgrades, and AI-assisted engineering teams." />
-  <meta name="twitter:image" content="https://lensi.in/logo-nav.png" />
+  <meta name="twitter:image" content="https://lensi.in/og-image.png" />
 
   <!-- Favicon (Lensi logo) -->
   <link rel="icon" type="image/png" href="https://lensi.in/logo-favicon.png" />
@@ -57,8 +59,20 @@
           "email": "lensi.dev@gmail.com",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://lensi.in/logo-nav.png"
+            "url": "https://lensi.in/logo-nav.png",
+            "width": 512,
+            "height": 512
           },
+          "image": "https://lensi.in/og-image.png",
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "email": "lensi.dev@gmail.com",
+              "url": "https://lensi.in/#contact",
+              "availableLanguage": ["en"]
+            }
+          ],
           "description": "Senior Ruby on Rails engineering team delivering scalable SaaS, legacy upgrades, and AI-assisted software development.",
           "knowsAbout": [
             "Ruby on Rails",
@@ -85,20 +99,57 @@
           "name": "Lensi — Ruby on Rails Engineering Team & AI Software Development",
           "isPartOf": { "@id": "https://lensi.in/#website" },
           "about": { "@id": "https://lensi.in/#organization" },
+          "primaryImageOfPage": { "@id": "https://lensi.in/og-image.png" },
           "description": "13+ years of Ruby on Rails engineering for SaaS development, legacy upgrades, APIs, and AI integrations."
         },
         {
           "@type": "Service",
+          "@id": "https://lensi.in/#service",
           "name": "Ruby on Rails & AI Engineering Services",
           "provider": { "@id": "https://lensi.in/#organization" },
           "url": "https://lensi.in/#services",
-          "serviceType": [
-            "End-to-End SaaS Development",
-            "Legacy Rails Upgrades",
-            "AI-Powered Features & Automation",
-            "API & Third-Party Integrations",
-            "Performance & Security Improvements",
-            "Dedicated Development Team"
+          "areaServed": "Worldwide",
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Engineering Services",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "End-to-End SaaS Development" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Legacy Rails Upgrades" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI-Powered Features & Automation" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "API & Third-Party Integrations" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Performance & Security Improvements" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dedicated Development Team" } }
+            ]
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://lensi.in/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does Lensi handle zero-downtime legacy Rails upgrades?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We upgrade incrementally across Ruby and Rails versions with dual-run testing, deprecation audits, CI checks, and staged rollouts so production traffic stays uninterrupted."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can Lensi integrate LLMs or RAG pipelines into an existing Rails app?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We build background-job LLM workflows, pgvector semantic search, structured outputs, and audit logging directly inside Rails services."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How quickly can a dedicated Rails team start?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "After an initial architecture and repository review via the contact form, engagements typically kick off within days with direct Slack, Linear, and GitHub integration."
+              }
+            }
           ]
         }
       ]
@@ -130,6 +181,7 @@
         <a href="#expertise">Expertise</a>
         <a href="#process">Process</a>
         <a href="#why-us">Why Lensi</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -152,6 +204,7 @@
         <a href="#expertise" class="mobile-link">Expertise</a>
         <a href="#process" class="mobile-link">Process</a>
         <a href="#why-us" class="mobile-link">Why Lensi</a>
+        <a href="#faq" class="mobile-link">FAQ</a>
         <a href="#contact" class="mobile-link">Contact</a>
         <a href="#contact" class="mobile-link btn-signal btn-sm mobile-cta">Start a Conversation</a>
       </nav>
@@ -507,8 +560,35 @@
       </div>
     </section>
 
+    <!-- FAQ Section (matches JSON-LD FAQPage) -->
+    <section id="faq" class="section scroll-anchor">
+      <div class="container">
+        <div class="section-intro reveal">
+          <p class="kicker">FAQ</p>
+          <h2 class="section-title">
+            Common questions about <span class="italic text-signal-soft">working with Lensi.</span>
+          </h2>
+        </div>
+
+        <div class="faq-list">
+          <article class="glass-card faq-item reveal">
+            <h3>How does Lensi handle zero-downtime legacy Rails upgrades?</h3>
+            <p>We upgrade incrementally across Ruby and Rails versions with dual-run testing, deprecation audits, CI checks, and staged rollouts so production traffic stays uninterrupted.</p>
+          </article>
+          <article class="glass-card faq-item reveal">
+            <h3>Can Lensi integrate LLMs or RAG pipelines into an existing Rails app?</h3>
+            <p>Yes. We build background-job LLM workflows, pgvector semantic search, structured outputs, and audit logging directly inside Rails services.</p>
+          </article>
+          <article class="glass-card faq-item reveal">
+            <h3>How quickly can a dedicated Rails team start?</h3>
+            <p>After an initial architecture and repository review via the contact form, engagements typically kick off within days with direct Slack, Linear, and GitHub integration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
-    <section id="contact" class="section scroll-anchor">
+    <section id="contact" class="section section-tinted scroll-anchor">
       <div class="container contact-container">
         <div class="glass-card contact-card reveal">
           <div class="contact-intro">
@@ -568,7 +648,7 @@
           <img src="logo-nav.png" alt="Lensi" class="brand-logo brand-logo-sm" width="36" height="36" />
           <span class="brand-wordmark brand-wordmark-sm">Lensi</span>
         </a>
-        <p class="footer-copy">Senior Ruby on Rails &amp; AI-Assisted Engineering Team.</p>
+        <p class="footer-copy">Senior Ruby on Rails &amp; AI-Assisted Engineering Team · <a href="mailto:lensi.dev@gmail.com" class="footer-mail">lensi.dev@gmail.com</a></p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer">
@@ -576,6 +656,7 @@
         <a href="#expertise">Expertise</a>
         <a href="#process">Process</a>
         <a href="#why-us">Why Lensi</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
 

@@ -226,7 +226,7 @@ body *::selection {
 .nav-links {
   display: none;
   align-items: center;
-  gap: 2rem;
+  gap: 1.75rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--fog-dim);
@@ -950,6 +950,35 @@ body *::selection {
   color: var(--fog-dim);
 }
 
+/* FAQ */
+.faq-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .faq-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+.faq-item {
+  padding: 1.75rem;
+}
+
+.faq-item h3 {
+  margin: 0 0 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--fog-bright);
+}
+
+.faq-item p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--fog-dim);
+}
+
 /* Contact */
 .contact-container {
   max-width: 64rem;
@@ -1072,6 +1101,15 @@ body *::selection {
   margin: 0.5rem 0 0;
   font-size: 0.75rem;
   color: var(--fog-dim);
+}
+
+.footer-mail {
+  color: var(--fog);
+  text-decoration: none;
+}
+
+.footer-mail:hover {
+  color: var(--signal);
 }
 
 .footer-nav {

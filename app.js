@@ -137,6 +137,13 @@
         throw new Error(`Request failed with status ${response.status}`);
       }
 
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', {
+          event_category: 'inquiry',
+          event_label: payload.service,
+        });
+      }
+
       form.reset();
       statusEl.textContent = 'Thanks! Your inquiry has been received. We will reply shortly.';
       statusEl.className = 'form-status form-status-ok';
